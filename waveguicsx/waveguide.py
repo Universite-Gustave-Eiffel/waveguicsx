@@ -2119,8 +2119,8 @@ class Signal:
         """
         Generate a chirp of unit amplitude
         (fs: sampling frequency, T: time duration,
-         f0: first frequency, f1: last frequency,
-         chirp_duration: time to sweep from f0 to f1).
+        f0: first frequency, f1: last frequency,
+        chirp_duration: time to sweep from f0 to f1).
         Note that for better accuracy, T is adjusted so that the number of points is even.
         """
         # Time

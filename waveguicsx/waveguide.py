@@ -35,7 +35,7 @@ class Waveguide:
     """
     A class for solving complex waveguide problems based on SLEPc eigensolver.
     
-    The full documentation is entirely defined in the `waveguide.py' module.
+    The full documentation is entirely defined in the `waveguide.py` module.
 
     The following matrix problem is considered: (K0-omega**2*M + 1j*k*(K1-K1^T) + k**2*K2)*U=F.
     This kind of problem typically stems from the so-called SAFE (Semi-Analytical Finite Element) method.

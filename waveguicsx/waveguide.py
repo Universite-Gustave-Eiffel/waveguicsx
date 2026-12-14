@@ -167,7 +167,7 @@ class Waveguide:
     compute_eigenforce():
         Compute the eigenforces for the whole parameter range and store them as an attribute (name: eigenforces)
     compute_poynting_normalization():
-        Normalization of eigenvectors and eigenforces, so that U'=U/sqrt(|P|), where P is the normal component of complex Poynting vector
+        Normalization of eigenvectors and eigenforces, so that U'=U/sqrt(\|P|), where P is the normal component of complex Poynting vector
     compute_opposite_going(plot=False):
         Compute opposite-going mode pairs based on on wavenumber and biorthogonality for the whole parameter range and store
         them as attributes (name: opposite_going), set plot to True to visualize the biorthogonality values of detected pairs        
@@ -201,9 +201,9 @@ class Waveguide:
     plot_group_velocity(direction=None, pml_threshold=None, ax=None, color="k", marker="o", markersize=2, linestyle="", **kwargs):
         Plot group velocity dispersion curves, vg vs. Re(omega)
     plot_coefficient(direction=None, pml_threshold=None, ax=None, color="k", marker="o", markersize=2, linestyle="", **kwargs):
-        Plot response coefficients as a function of frequency, |q| vs. Re(omega)
+        Plot response coefficients as a function of frequency, \|q| vs. Re(omega)
     plot_excitability(direction=None, pml_threshold=None, ax=None, color="k", marker="o", markersize=2, linestyle="", **kwargs):
-        Plot excitability as a function of frequency, |e| vs. Re(omega)
+        Plot excitability as a function of frequency, \|e| vs. Re(omega)
     plot_spectrum(index=0, ax=None, color="k", marker="o", markersize=2, linestyle="", **kwargs):
         Plot the spectrum, Im(eigenvalues) vs. Re(eigenvalues), for the parameter index specified by the user
     set_plot_scaler(length=1, time=1, mass=1, dim=3):
@@ -468,9 +468,9 @@ class Waveguide:
 
     def compute_poynting_normalization(self):
         """
-        Post-process the normalization of eigenvectors and eigenforces, so that U'=U/sqrt(|P|),
+        Post-process the normalization of eigenvectors and eigenforces, so that U'=U/sqrt(\|P|),
         where P is the normal component of complex Poynting vector (P=-1j*omega/2*U^H*F).
-        After normalization, every mode is such that |P|=1 and the attribute _poynting_normalization is set to True.
+        After normalization, every mode is such that \|P|=1 and the attribute _poynting_normalization is set to True.
         Normalization is not mandatory but, when applied, has to be done before any response coefficient computation.
         """
 
@@ -572,7 +572,7 @@ class Waveguide:
         If plot is set to True, the biorthogonality criterion found by the algorithm is plotted as a function
         of frequency index, allowing visual check that there is no values close to zero
         (a factor close to zero probably means a lack of biorthogonality).
-        The biorthogonality criterion is defined as |biorthogonality_factor*omega/4|.
+        The biorthogonality criterion is defined as \|biorthogonality_factor*omega/4|.
         
         Notes:
         
@@ -824,7 +824,7 @@ class Waveguide:
 
     def compute_pml_ratio(self):
         """
-        Post-process the pml ratio (useful to filter out PML mode), given by 1-Im(Ek)/|Ek| where Ek denotes
+        Post-process the pml ratio (useful to filter out PML mode), given by 1-Im(Ek)/\|Ek| where Ek denotes
         the "complex" kinetic energy, for every mode in the whole parameter range.      
         Reminder: the pml ratio tends to 1 for mode shapes vanishing inside the PML.
         """
@@ -1269,14 +1269,14 @@ class Waveguide:
 
     def plot_coefficient(self, **kwargs):
         """
-        Plot response coefficients as a function of frequency, |q| vs. Re(omega), where omega is replaced with frequency
+        Plot response coefficients as a function of frequency, \|q| vs. Re(omega), where omega is replaced with frequency
         for dimensional results. Parameters and Returns: see plot(...).
         """
         return self.plot(y=['coefficient', np.abs], **kwargs)
 
     def plot_excitability(self, **kwargs):
         """
-        Plot excitability as a function of frequency, |e| vs. Re(omega), where omega is replaced with frequency
+        Plot excitability as a function of frequency, \|e| vs. Re(omega), where omega is replaced with frequency
         for dimensional results. Parameters and Returns: see plot(...).
         """
         return self.plot(y=['excitability', np.abs], **kwargs)

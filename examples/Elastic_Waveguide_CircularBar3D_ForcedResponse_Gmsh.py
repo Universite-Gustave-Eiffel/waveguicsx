@@ -179,7 +179,7 @@ wg.compute_response_coefficient(F=F0, dof=dof)
 wg.plot_coefficient()
 sc = wg.plot_excitability()
 sc.axes.set_yscale('log')
-sc.axes.set_ylim(1e-3,0.5e+1)
+sc.axes.set_ylim(1e-3,1)
 frequency, response, ll_abs, ll_angle = wg.compute_response(dof=dof, z=[5], spectrum=None, plot=True) #spectrum=excitation.spectrum
 ll_abs[0].axes.set_yscale('log')
 ll_abs[0].axes.set_ylim(1e-2,1e+1)
@@ -197,3 +197,6 @@ u_plotter.add_mesh(grid, style="wireframe", color="k") #FE mesh
 u_plotter.add_mesh(u_grid.warp_by_vector("u", factor=0.5), opacity=0.8, show_scalar_bar=True, show_edges=False) #do not show edges of higher order elements with pyvista
 u_plotter.show_axes()
 u_plotter.show()
+
+""
+

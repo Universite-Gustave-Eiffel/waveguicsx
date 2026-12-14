@@ -1097,9 +1097,8 @@ class Waveguide:
         direction = direction[0]
 
         for i in omega_index:
-            # indices of modes traveling in the desired direction
-            imode = np.nonzero(self.traveling_direction[i] == direction)[0].tolist()
-
+            # indices of modes traveling in the desired direction (unpaired modes, i.e. with a NaN coefficient, are excluded)
+            imode = np.nonzero( (self.traveling_direction[i] == direction) & ~np.isnan(self.coefficient[i]) )[0].tolist()
             temp = self.coefficient[i][imode] * spectrum[i] * wavenumber_function(self.eigenvalues[i][imode])
 
             # #OLD: np.diag(temp) may have many zeros
@@ -2189,7 +2188,7 @@ class Signal:
             fig, ax = plt.subplots(1, 1)
 
         # Plot spectrum magnitude vs. frequency
-        fig, ax = plt.subplots(1, 1)
+        #fig, ax = plt.subplots(1, 1)
         ll_abs = ax.plot(self.frequency.real, np.abs(self.spectrum.T), color=color, linewidth=linewidth,
                          linestyle=linestyle, **kwargs)
         ax.set_xlabel('f')

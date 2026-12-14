@@ -30,9 +30,7 @@ if PETSc.ScalarType != np.dtype('complex128'):
 # It can be found in the subfolder 'examples'\
 # (file generated from the tutorial 'Elastic_Waveguide_Plate2D_TransientResponse.py')
 
-example_folder = os.path.dirname(os.path.abspath(__file__))
-example_data_file = os.path.join(example_folder, 'BasicExample.dat')
-viewer = PETSc.Viewer().createBinary(example_data_file, 'r') #note: calls below must be in order that objects have been stored
+viewer = PETSc.Viewer().createBinary('BasicExample.dat', 'r') #note: calls below must be in order that objects have been stored
 K0 = PETSc.Mat().load(viewer)
 K1 = PETSc.Mat().load(viewer)
 K2 = PETSc.Mat().load(viewer)

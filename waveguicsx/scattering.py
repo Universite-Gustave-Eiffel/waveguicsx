@@ -55,7 +55,7 @@ class Scattering:
     The user must supply the following inputs:
     - K, M, C, the global FE matrices (stiffness, mass and viscous damping)
     - F and F_spectrum, the global FE vector of internal excitation  (i.e. sources inside the FE model), if any,
-      and its spectrum
+    and its spectrum
     - tbcs, a list of pairs (name, dofs) which characterize the transparent BCs, where name is a string specifying the
       attribute name of a given transparent BC (this attribute will be a Waveguide object) and dofs is a numpy array
       of the global degrees of freedom for this transparent BC.
@@ -68,7 +68,7 @@ class Scattering:
     - the displacement U of the FE model for each angular frequency omega
     - the outgoing modal coefficients of every transparent BC and for each omega
     - the energy balance post-processed for each angular frequency
-      which enables to check the error due to the modal truncature introduced in the transparent BCs.
+    which enables to check the error due to the modal truncature introduced in the transparent BCs.
     See Attributes below for more details.
     
     

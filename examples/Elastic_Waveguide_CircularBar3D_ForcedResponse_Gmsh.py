@@ -12,7 +12,7 @@
 # 3D elastic waveguide example\
 # The cross-section is a 2D circle with free boundary conditions on its 1D boundaries, material: elastic steel\
 # The waveguide FE formulation (SAFE) leads to the following eigenvalue problem:\
-# $(\textbf{K}_1-\omega^2\textbf{M}+\text{i}k(\textbf{K}_2+\textbf{K}_2^\text{T})+k^2\textbf{K}_3)\textbf{U}=\textbf{0}$\
+# $(\textbf{K}_0-\omega^2\textbf{M}+\text{i}k(\textbf{K}_1-\textbf{K}_1^\text{T})+k^2\textbf{K}_2)\textbf{U}=\textbf{0}$\
 # This eigenproblem is solved with the varying parameter as the frequency (eigenvalues are then wavenumbers).\
 # The forced response is computed for a point force at the center node ot the cross-section.\
 # Results are to be compared with Figs. 5, 6 and 7 of paper: Treyssede, Wave Motion 87 (2019), 75-91.
@@ -179,7 +179,7 @@ wg.compute_response_coefficient(F=F0, dof=dof)
 wg.plot_coefficient()
 sc = wg.plot_excitability()
 sc.axes.set_yscale('log')
-sc.axes.set_ylim(1e-3,0.5e+1)
+sc.axes.set_ylim(1e-3,1)
 frequency, response, ll_abs, ll_angle = wg.compute_response(dof=dof, z=[5], spectrum=None, plot=True) #spectrum=excitation.spectrum
 ll_abs[0].axes.set_yscale('log')
 ll_abs[0].axes.set_ylim(1e-2,1e+1)
@@ -197,3 +197,6 @@ u_plotter.add_mesh(grid, style="wireframe", color="k") #FE mesh
 u_plotter.add_mesh(u_grid.warp_by_vector("u", factor=0.5), opacity=0.8, show_scalar_bar=True, show_edges=False) #do not show edges of higher order elements with pyvista
 u_plotter.show_axes()
 u_plotter.show()
+
+""
+

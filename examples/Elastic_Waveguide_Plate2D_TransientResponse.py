@@ -13,7 +13,7 @@
 # The cross-section is a 1D line with free boundary conditions on its boundaries\
 # material: viscoelastic steel\
 # The waveguide FE formulation (SAFE) leads to the following eigenvalue problem:\
-# $(\textbf{K}_1-\omega^2\textbf{M}+\text{i}k(\textbf{K}_2+\textbf{K}_2^\text{T})+k^2\textbf{K}_3)\textbf{U}=\textbf{0}$\
+# $(\textbf{K}_0-\omega^2\textbf{M}+\text{i}k(\textbf{K}_1-\textbf{K}_1^\text{T})+k^2\textbf{K}_2)\textbf{U}=\textbf{0}$\
 # This eigenproblem is solved with the varying parameter as the frequency (eigenvalues are then wavenumbers)\
 # Viscoelastic loss can be included by introducing imaginary parts (negative) to wave celerities\
 # Results are to be compared with Figs. 5b, 7a and 8a of paper: Treyssede and Laguerre, JASA 133 (2013), 3827-3837\
@@ -117,6 +117,7 @@ wg.set_parameters(omega=omega)
 wg.solve(nev) #access to components with: wg.eigenvalues[ik][imode], wg.eigenvectors[ik][idof,imode]
 wg.plot()
 plt.show() #blocking
+wg.plot_energy_velocity()
 
 ###############################################################################
 # Excitation force: point force at x=0 oriented in the x-direction
@@ -147,16 +148,15 @@ plt.close()
 # Time response\
 # Results are to be compared with Fig. 8a of Treyssede and Laguerre, JASA 133 (2013), 3827-3837
 response = Signal(frequency=frequency, spectrum=response, alpha=0*np.log(50)/5e-3*T0)
-#response.plot_spectrum()
 response.ifft(coeff=1)
 fig, ax = plt.subplots(1,1)
 fig.set_figheight(4)
 fig.set_figwidth(10)
-ax = response.plot(ax=ax)
-ax.set_xlim([0, 5e-3])
-ax.set_xlabel('time (s)')
-ax.set_ylim([-2e-3, 2e-3])
-ax.set_ylabel('displacement (m)')
+ll = response.plot(ax=ax)
+ll[0].axes.set_xlim([0, 5e-3])
+ll[0].axes.set_xlabel('time (s)')
+ll[0].axes.set_ylim([-2e-3, 2e-3])
+ll[0].axes.set_ylabel('displacement (m)')
 #plt.savefig('plate_zgv_transient.png')
 plt.show()
 
@@ -191,3 +191,6 @@ K1.view(viewer=viewer)
 K2.view(viewer=viewer)
 M.view(viewer=viewer)
 F.view(viewer=viewer)
+
+""
+

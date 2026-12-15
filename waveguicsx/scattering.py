@@ -55,10 +55,10 @@ class Scattering:
     The user must supply the following inputs:
     - K, M, C, the global FE matrices (stiffness, mass and viscous damping)
     - F and F_spectrum, the global FE vector of internal excitation  (i.e. sources inside the FE model), if any,
-      and its spectrum
+    and its spectrum
     - tbcs, a list of pairs (name, dofs) which characterize the transparent BCs, where name is a string specifying the
-      attribute name of a given transparent BC (this attribute will be a Waveguide object) and dofs is a numpy array
-      of the global degrees of freedom for this transparent BC.
+    attribute name of a given transparent BC (this attribute will be a Waveguide object) and dofs is a numpy array
+    of the global degrees of freedom for this transparent BC.
     - the ingoing mode coefficients, specified by the attribute coefficient in each transparent BC
     Important convention: if a transparent BC has its outward normal (i.e. outside the FE box) oriented in the positive
     direction of the waveguide axis, dofs are positive, but if oriented in the negative direction, a negative sign has
@@ -68,7 +68,7 @@ class Scattering:
     - the displacement U of the FE model for each angular frequency omega
     - the outgoing modal coefficients of every transparent BC and for each omega
     - the energy balance post-processed for each angular frequency
-      which enables to check the error due to the modal truncature introduced in the transparent BCs.
+    which enables to check the error due to the modal truncature introduced in the transparent BCs.
     See Attributes below for more details.
     
     
@@ -130,10 +130,14 @@ class Scattering:
         for each angular frequency, energy_balance[i] gives the following three-component array,
         [Pin-i*omega/2*U^H*F, Ptot, -i*omega*U^H*D*U], where P=-i*omega/2*U^H*T:
         - the term Pin-i*omega/2*U^H*F represents the input power, supplied by ingoing modes and internal
-          forces (this term should have a negative real part)
+        forces (this term should have a negative real part)
         - the term Ptot is the complex power flow of the sum of ingoing and ougoing modes
         - the term -i*omega*U^H*D*U is related to the kinetic, potential and dissipated energies in the volume
+<<<<<<< HEAD
           (the dissipated energy, defined as positive, is equal to the real part of this term divided by -2*omega).
+=======
+        (the dissipated energy, defined as positive, is equal to the real part of this term divided by -2*omega).
+>>>>>>> 493df85254a7248c86c7623d51243e2cfeb3a122
         - a perfect energy balance is achieved if Ptot = -i*omega*U^H*D*U
     name.coefficient : list of numpy.ndarray, where name is a Waveguide object associated with a given transparent BC
         this transparent BC attribute stores modal coefficients at each frequency:
@@ -270,7 +274,7 @@ class Scattering:
         where:
         - D is the dynamic stiffness matrix (D=K-omega**2*M-1j*omega*C)
         - Bin and Bout (resp. Tin and Tout) are bases containing ingoing and outgoing modal
-          displacements (resp. forces) so that: U=Bin*Uin+Bout*Uout, F=Tin*Uin+Tout*Uout
+        displacements (resp. forces) so that: U=Bin*Uin+Bout*Uout, F=Tin*Uin+Tout*Uout
         - Uin contains internal forces and known ingoing amplitudes (zero by default, if not specified)
         - Uout is the solution containing outgoing modal amplitudes and internal dofs
         """

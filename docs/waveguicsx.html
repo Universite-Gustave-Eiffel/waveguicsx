@@ -4,7 +4,11 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<<<<<<< HEAD
   <title>waveguide.py &mdash; waveguicsx 2.2 documentation</title>
+=======
+  <title>waveguide.py &mdash; waveguicsx 2.3 documentation</title>
+>>>>>>> 493df85254a7248c86c7623d51243e2cfeb3a122
       <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
   <!--[if lt IE 9]>
@@ -109,7 +113,7 @@
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">waveguicsx.waveguide.</span></span><span class="sig-name descname"><span class="pre">Waveguide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">comm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_MPI.Comm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">M</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mat</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/waveguide.html#Waveguide"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.waveguide.Waveguide" title="Permalink to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>A class for solving complex waveguide problems based on SLEPc eigensolver.</p>
-<p>The full documentation is entirely defined in the <a href="#id1"><span class="problematic" id="id2">`</span></a>waveguide.py’ module.</p>
+<p>The full documentation is entirely defined in the <cite>waveguide.py</cite> module.</p>
 <p>The following matrix problem is considered: (K0-omega**2*M + 1j*k*(K1-K1^T) + k**2*K2)*U=F.
 This kind of problem typically stems from the so-called SAFE (Semi-Analytical Finite Element) method.</p>
 <p>The class enables to deal with complex waveguides, two-dimensional (e.g. plates) or three-dimensional (arbitrarily
@@ -235,7 +239,7 @@ eigenvectors)</p>
 </dd>
 <dt>compute_eigenforce():</dt><dd><p>Compute the eigenforces for the whole parameter range and store them as an attribute (name: eigenforces)</p>
 </dd>
-<dt>compute_poynting_normalization():</dt><dd><p>Normalization of eigenvectors and eigenforces, so that U’=U/sqrt(<a href="#id54"><span class="problematic" id="id55">|P|</span></a>), where P is the normal component of complex Poynting vector</p>
+<dt>compute_poynting_normalization():</dt><dd><p>Normalization of eigenvectors and eigenforces, so that U’=U/sqrt(|P|), where P is the normal component of complex Poynting vector</p>
 </dd>
 <dt>compute_opposite_going(plot=False):</dt><dd><p>Compute opposite-going mode pairs based on on wavenumber and biorthogonality for the whole parameter range and store
 them as attributes (name: opposite_going), set plot to True to visualize the biorthogonality values of detected pairs</p>
@@ -258,22 +262,22 @@ an attribute (name: coefficient)</p>
 <dt>track_mode(omega_index, mode_index, threshold=0.9, plot=False):</dt><dd><p>Track a mode over the whole frequency range thanks to eigenvector similarity. The mode is specified by its
 index, mode_index, at a given angular frequency index, omega_index.</p>
 </dd>
-<dt>plot(direction=None, pml_threshold=None, ax=None, color=”k”,  marker=”o”, markersize=2, linestyle=””, <a href="#id3"><span class="problematic" id="id4">**</span></a>kwargs):</dt><dd><p>Plot dispersion curves Re(omega) vs. Re(wavenumber) using matplotlib</p>
+<dt>plot(direction=None, pml_threshold=None, ax=None, color=”k”,  marker=”o”, markersize=2, linestyle=””, <a href="#id1"><span class="problematic" id="id2">**</span></a>kwargs):</dt><dd><p>Plot dispersion curves Re(omega) vs. Re(wavenumber) using matplotlib</p>
 </dd>
-<dt>plot_phase_velocity(direction=None, pml_threshold=None, ax=None, color=”k”, marker=”o”, markersize=2, linestyle=””, <a href="#id5"><span class="problematic" id="id6">**</span></a>kwargs):</dt><dd><p>Plot phase velocity dispersion curves, vp=Re(omega)/Re(wavenumber) vs. Re(omega)</p>
+<dt>plot_phase_velocity(direction=None, pml_threshold=None, ax=None, color=”k”, marker=”o”, markersize=2, linestyle=””, <a href="#id3"><span class="problematic" id="id4">**</span></a>kwargs):</dt><dd><p>Plot phase velocity dispersion curves, vp=Re(omega)/Re(wavenumber) vs. Re(omega)</p>
 </dd>
-<dt>plot_attenuation(direction=None, pml_threshold=None, ax=None, color=”k”, marker=”o”, markersize=2, linestyle=””, <a href="#id7"><span class="problematic" id="id8">**</span></a>kwargs):</dt><dd><p>Plot attenuation dispersion curves, Im(wavenumber) vs. Re(omega) if omega is the parameter,
+<dt>plot_attenuation(direction=None, pml_threshold=None, ax=None, color=”k”, marker=”o”, markersize=2, linestyle=””, <a href="#id5"><span class="problematic" id="id6">**</span></a>kwargs):</dt><dd><p>Plot attenuation dispersion curves, Im(wavenumber) vs. Re(omega) if omega is the parameter,
 or Im(omega) vs. Re(omega) if wavenumber is the parameter</p>
 </dd>
-<dt>plot_energy_velocity(direction=None, pml_threshold=None, ax=None, color=”k”, marker=”o”, markersize=2, linestyle=””, <a href="#id9"><span class="problematic" id="id10">**</span></a>kwargs):</dt><dd><p>Plot energy velocity dispersion curves, ve vs. Re(omega)</p>
+<dt>plot_energy_velocity(direction=None, pml_threshold=None, ax=None, color=”k”, marker=”o”, markersize=2, linestyle=””, <a href="#id7"><span class="problematic" id="id8">**</span></a>kwargs):</dt><dd><p>Plot energy velocity dispersion curves, ve vs. Re(omega)</p>
 </dd>
-<dt>plot_group_velocity(direction=None, pml_threshold=None, ax=None, color=”k”, marker=”o”, markersize=2, linestyle=””, <a href="#id11"><span class="problematic" id="id12">**</span></a>kwargs):</dt><dd><p>Plot group velocity dispersion curves, vg vs. Re(omega)</p>
+<dt>plot_group_velocity(direction=None, pml_threshold=None, ax=None, color=”k”, marker=”o”, markersize=2, linestyle=””, <a href="#id9"><span class="problematic" id="id10">**</span></a>kwargs):</dt><dd><p>Plot group velocity dispersion curves, vg vs. Re(omega)</p>
 </dd>
-<dt>plot_coefficient(direction=None, pml_threshold=None, ax=None, color=”k”, marker=”o”, markersize=2, linestyle=””, <a href="#id13"><span class="problematic" id="id14">**</span></a>kwargs):</dt><dd><p>Plot response coefficients as a function of frequency, <a href="#id56"><span class="problematic" id="id57">|q|</span></a> vs. Re(omega)</p>
+<dt>plot_coefficient(direction=None, pml_threshold=None, ax=None, color=”k”, marker=”o”, markersize=2, linestyle=””, <a href="#id11"><span class="problematic" id="id12">**</span></a>kwargs):</dt><dd><p>Plot response coefficients as a function of frequency, |q| vs. Re(omega)</p>
 </dd>
-<dt>plot_excitability(direction=None, pml_threshold=None, ax=None, color=”k”, marker=”o”, markersize=2, linestyle=””, <a href="#id15"><span class="problematic" id="id16">**</span></a>kwargs):</dt><dd><p>Plot excitability as a function of frequency, <a href="#id58"><span class="problematic" id="id59">|e|</span></a> vs. Re(omega)</p>
+<dt>plot_excitability(direction=None, pml_threshold=None, ax=None, color=”k”, marker=”o”, markersize=2, linestyle=””, <a href="#id13"><span class="problematic" id="id14">**</span></a>kwargs):</dt><dd><p>Plot excitability as a function of frequency, |e| vs. Re(omega)</p>
 </dd>
-<dt>plot_spectrum(index=0, ax=None, color=”k”, marker=”o”, markersize=2, linestyle=””, <a href="#id17"><span class="problematic" id="id18">**</span></a>kwargs):</dt><dd><p>Plot the spectrum, Im(eigenvalues) vs. Re(eigenvalues), for the parameter index specified by the user</p>
+<dt>plot_spectrum(index=0, ax=None, color=”k”, marker=”o”, markersize=2, linestyle=””, <a href="#id15"><span class="problematic" id="id16">**</span></a>kwargs):</dt><dd><p>Plot the spectrum, Im(eigenvalues) vs. Re(eigenvalues), for the parameter index specified by the user</p>
 </dd>
 <dt>set_plot_scaler(length=1, time=1, mass=1, dim=3):</dt><dd><p>Define the characteristic length, time, mass, as well as dim, and calculate the scaling factors of modal
 properties, which are stored in the attribute name plot_scaler (useful to visualize plots in a dimensional form)</p>
@@ -306,8 +310,8 @@ The solutions are stored in the attributes eigenvalues and eigenvectors.
 If two_sided is True, left eigensolutions are also solved.</p>
 <p>Note: left eigensolutions correspond to opposite-going modes and are hence added to the right eigensolutions
 (i.e. in eigenvalues and eigenvectors) after removing any possible duplicates.</p>
-<section id="id19">
-<h3>Parameters<a class="headerlink" href="#id19" title="Permalink to this heading"></a></h3>
+<section id="id17">
+<h3>Parameters<a class="headerlink" href="#id17" title="Permalink to this heading"></a></h3>
 <dl class="simple">
 <dt>nev<span class="classifier">int</span></dt><dd><p>number of eigenpairs requested</p>
 </dd>
@@ -327,9 +331,9 @@ a small shift might sometimes prevent errors (e.g. zero pivot with dirichlet bc)
 <dl class="py method">
 <dt class="sig sig-object py" id="waveguicsx.waveguide.Waveguide.compute_poynting_normalization">
 <span class="sig-name descname"><span class="pre">compute_poynting_normalization</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/waveguide.html#Waveguide.compute_poynting_normalization"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.waveguide.Waveguide.compute_poynting_normalization" title="Permalink to this definition"></a></dt>
-<dd><p>Post-process the normalization of eigenvectors and eigenforces, so that U’=U/sqrt(<a href="#id60"><span class="problematic" id="id61">|P|</span></a>),
+<dd><p>Post-process the normalization of eigenvectors and eigenforces, so that U’=U/sqrt(|P|),
 where P is the normal component of complex Poynting vector (P=-1j*omega/2*U^H*F).
-After normalization, every mode is such that <a href="#id20"><span class="problematic" id="id21">|</span></a>P|=1 and the attribute _poynting_normalization is set to True.
+After normalization, every mode is such that |P|=1 and the attribute _poynting_normalization is set to True.
 Normalization is not mandatory but, when applied, has to be done before any response coefficient computation.</p>
 </dd></dl>
 
@@ -352,7 +356,11 @@ modes, for the whole parameter range and store them as an attribute (name: _bior
 If plot is set to True, the biorthogonality criterion found by the algorithm is plotted as a function
 of frequency index, allowing visual check that there is no values close to zero
 (a factor close to zero probably means a lack of biorthogonality).
+<<<<<<< HEAD
 The biorthogonality criterion is defined as <a href="#id62"><span class="problematic" id="id63">|biorthogonality_factor*omega/4|</span></a>.</p>
+=======
+The biorthogonality criterion is defined as |biorthogonality_factor*omega/4|.</p>
+>>>>>>> 493df85254a7248c86c7623d51243e2cfeb3a122
 <p>Notes:</p>
 <ul class="simple">
 <li><p>when an unpaired mode is found, the value -1 is stored in opposite_going
@@ -389,7 +397,7 @@ instead of ve). For unpaired modes, NaN values are set.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="waveguicsx.waveguide.Waveguide.compute_pml_ratio">
 <span class="sig-name descname"><span class="pre">compute_pml_ratio</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/waveguide.html#Waveguide.compute_pml_ratio"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.waveguide.Waveguide.compute_pml_ratio" title="Permalink to this definition"></a></dt>
-<dd><p>Post-process the pml ratio (useful to filter out PML mode), given by 1-Im(Ek)/<a href="#id64"><span class="problematic" id="id65">|Ek|</span></a> where Ek denotes
+<dd><p>Post-process the pml ratio (useful to filter out PML mode), given by 1-Im(Ek)/|Ek| where Ek denotes
 the “complex” kinetic energy, for every mode in the whole parameter range.      
 Reminder: the pml ratio tends to 1 for mode shapes vanishing inside the PML.</p>
 </dd></dl>
@@ -406,8 +414,8 @@ Assumption: the source is centred at z=0.</p>
 <p>Note: spectrum and wavenumber_function can be specified in compute_response(…) instead of     
 compute_response_coefficient(…), but not in both functions in the same time (otherwise the excitation will be
 modulated twice)</p>
-<section id="id22">
-<h3>Parameters<a class="headerlink" href="#id22" title="Permalink to this heading"></a></h3>
+<section id="id18">
+<h3>Parameters<a class="headerlink" href="#id18" title="Permalink to this heading"></a></h3>
 <dl class="simple">
 <dt>F<span class="classifier">PETSc vector</span></dt><dd><p>SAFE excitation vector</p>
 </dd>
@@ -465,8 +473,13 @@ The pairing of opposite-going eigenvectors is required, unpaired modes are disca
 <p>Note: spectrum and wavenumber_function can be specified in compute_response_coefficient(…) instead
 of compute_response(…), but not in both functions in the same time
 (otherwise the excitation will be modulated twice).</p>
+<<<<<<< HEAD
 <section id="id23">
 <h3>Parameters<a class="headerlink" href="#id23" title="Permalink to this heading"></a></h3>
+=======
+<section id="id19">
+<h3>Parameters<a class="headerlink" href="#id19" title="Permalink to this heading"></a></h3>
+>>>>>>> 493df85254a7248c86c7623d51243e2cfeb3a122
 <dl class="simple">
 <dt>dof<span class="classifier">numpy array of integer</span></dt><dd><p>dof where the response is computed</p>
 </dd>
@@ -542,14 +555,14 @@ for dimensional results. Parameters and Returns: see plot(…).</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="waveguicsx.waveguide.Waveguide.plot_coefficient">
 <span class="sig-name descname"><span class="pre">plot_coefficient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/waveguide.html#Waveguide.plot_coefficient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.waveguide.Waveguide.plot_coefficient" title="Permalink to this definition"></a></dt>
-<dd><p>Plot response coefficients as a function of frequency, <a href="#id66"><span class="problematic" id="id67">|q|</span></a> vs. Re(omega), where omega is replaced with frequency
+<dd><p>Plot response coefficients as a function of frequency, |q| vs. Re(omega), where omega is replaced with frequency
 for dimensional results. Parameters and Returns: see plot(…).</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="waveguicsx.waveguide.Waveguide.plot_excitability">
 <span class="sig-name descname"><span class="pre">plot_excitability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/waveguide.html#Waveguide.plot_excitability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.waveguide.Waveguide.plot_excitability" title="Permalink to this definition"></a></dt>
-<dd><p>Plot excitability as a function of frequency, <a href="#id68"><span class="problematic" id="id69">|e|</span></a> vs. Re(omega), where omega is replaced with frequency
+<dd><p>Plot excitability as a function of frequency, |e| vs. Re(omega), where omega is replaced with frequency
 for dimensional results. Parameters and Returns: see plot(…).</p>
 </dd></dl>
 
@@ -567,8 +580,8 @@ Parameters and Returns: see plot(…).</p>
 <dd><p>Plot dispersion curves y[1](y[0]) vs. x[1](x[0]) as scatter plot.
 If the index list, mode, is specified by the user, a single mode is plotted as a continuous single colored curve
 (the index list mode can be obtained from method track_mode(…)).</p>
-<section id="id24">
-<h3>Parameters<a class="headerlink" href="#id24" title="Permalink to this heading"></a></h3>
+<section id="id20">
+<h3>Parameters<a class="headerlink" href="#id20" title="Permalink to this heading"></a></h3>
 <dl class="simple">
 <dt>x, y, c: list</dt><dd><p>x[0], y[0], c[0] are strings corresponding to modal properties for the x-axis, y-axis and marker colors respectively
 (these strings can be: ‘omega’, ‘wavenumber’, ‘energy_velocity’, ‘group_velocity’, ‘pml_ratio’, ‘eigenvalues’,
@@ -587,10 +600,10 @@ If c is None, a single color is used for coloring markers (given by the input va
 <dt>ax: matplotlib axis</dt><dd><p>the matplotlib axis on which to plot data (created if None)</p>
 </dd>
 </dl>
-<p>color: str, marker: str, markersize: int, linestyle: str, <a href="#id25"><span class="problematic" id="id26">**</span></a>kwargs are passed to ax.plot</p>
+<p>color: str, marker: str, markersize: int, linestyle: str, <a href="#id21"><span class="problematic" id="id22">**</span></a>kwargs are passed to ax.plot</p>
 </section>
-<section id="id27">
-<h3>Returns<a class="headerlink" href="#id27" title="Permalink to this heading"></a></h3>
+<section id="id23">
+<h3>Returns<a class="headerlink" href="#id23" title="Permalink to this heading"></a></h3>
 <p>sc: the matplotlib collection</p>
 </section>
 </dd></dl>
@@ -615,8 +628,8 @@ and in Newton/meter for 2D waveguides (F is in mass*length**(dim-2)/time**2).</p
 <span class="sig-name descname"><span class="pre">plot_spectrum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'k'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">marker</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'o'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">markersize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/waveguide.html#Waveguide.plot_spectrum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.waveguide.Waveguide.plot_spectrum" title="Permalink to this definition"></a></dt>
 <dd><p>Plot the spectrum, Im(k) vs. Re(k) computed for omega[index] (if the parameter is the frequency),
 or Im(omega) vs. Re(omega) for wavenumber[index] (if the parameter is the wavenumber).</p>
-<section id="id28">
-<h3>Parameters<a class="headerlink" href="#id28" title="Permalink to this heading"></a></h3>
+<section id="id24">
+<h3>Parameters<a class="headerlink" href="#id24" title="Permalink to this heading"></a></h3>
 <dl class="simple">
 <dt>index: int</dt><dd><p>parameter index</p>
 </dd>
@@ -626,10 +639,10 @@ a single color (given by the input variable color) is used if c is None</p>
 <dt>ax: matplotlib axis</dt><dd><p>the matplotlib axis on which to plot data (created if None)</p>
 </dd>
 </dl>
-<p>color: str, marker: str, markersize: int, linestyle: str, <a href="#id29"><span class="problematic" id="id30">**</span></a>kwargs are passed to ax.plot</p>
+<p>color: str, marker: str, markersize: int, linestyle: str, <a href="#id25"><span class="problematic" id="id26">**</span></a>kwargs are passed to ax.plot</p>
 </section>
-<section id="id31">
-<h3>Returns<a class="headerlink" href="#id31" title="Permalink to this heading"></a></h3>
+<section id="id27">
+<h3>Returns<a class="headerlink" href="#id27" title="Permalink to this heading"></a></h3>
 <p>sc: the matplotlib collection</p>
 </section>
 </dd></dl>
@@ -674,8 +687,8 @@ but non-zero imaginary part).</p>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
-<section id="id32">
-<h2>Attributes<a class="headerlink" href="#id32" title="Permalink to this heading"></a></h2>
+<section id="id28">
+<h2>Attributes<a class="headerlink" href="#id28" title="Permalink to this heading"></a></h2>
 <dl class="simple">
 <dt>time<span class="classifier">numpy 1d array</span></dt><dd><p>time vector</p>
 </dd>
@@ -689,8 +702,8 @@ but non-zero imaginary part).</p>
 </dd>
 </dl>
 </section>
-<section id="id33">
-<h2>Methods<a class="headerlink" href="#id33" title="Permalink to this heading"></a></h2>
+<section id="id29">
+<h2>Methods<a class="headerlink" href="#id29" title="Permalink to this heading"></a></h2>
 <dl class="simple">
 <dt>__init__(time=None, waveform=None, frequency=None, spectrum=None, alpha=0):</dt><dd><p>Constructor, initialization of signal (specify either waveform vs. time or spectrum vs. frequency)</p>
 </dd>
@@ -704,9 +717,9 @@ but non-zero imaginary part).</p>
 </dd>
 <dt>chirp(fs, T, f0, f1, chirp_duration):</dt><dd><p>Generate a chirp signal</p>
 </dd>
-<dt>plot(ax=None, color=”k”, linewidth=1, linestyle=”-”, <a href="#id34"><span class="problematic" id="id35">**</span></a>kwargs):</dt><dd><p>Plot time waveform (waveform vs. time)</p>
+<dt>plot(ax=None, color=”k”, linewidth=1, linestyle=”-”, <a href="#id30"><span class="problematic" id="id31">**</span></a>kwargs):</dt><dd><p>Plot time waveform (waveform vs. time)</p>
 </dd>
-<dt>plot_spectrum(ax=None, color=”k”, linewidth=1, linestyle=”-”, <a href="#id36"><span class="problematic" id="id37">**</span></a>kwargs):</dt><dd><p>Plot the spectrum (spectrum vs. frequency), in magnitude and phase</p>
+<dt>plot_spectrum(ax=None, color=”k”, linewidth=1, linestyle=”-”, <a href="#id32"><span class="problematic" id="id33">**</span></a>kwargs):</dt><dd><p>Plot the spectrum (spectrum vs. frequency), in magnitude and phase</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -771,18 +784,43 @@ For this kind of excitation, fmax can be considered as 2*fc roughly, hence one s
 <dt class="sig sig-object py" id="waveguicsx.waveguide.Signal.chirp">
 <span class="sig-name descname"><span class="pre">chirp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chirp_duration</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/waveguide.html#Signal.chirp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.waveguide.Signal.chirp" title="Permalink to this definition"></a></dt>
 <dd><p>Generate a chirp of unit amplitude
+<<<<<<< HEAD
 (fs: sampling frequency, T: time duration,</p>
 <blockquote>
 <div><p>f0: first frequency, f1: last frequency,
 chirp_duration: time to sweep from f0 to f1).</p>
 </div></blockquote>
 <p>Note that for better accuracy, T is adjusted so that the number of points is even.</p>
+=======
+(fs: sampling frequency, T: time duration,
+f0: first frequency, f1: last frequency,
+chirp_duration: time to sweep from f0 to f1).
+Note that for better accuracy, T is adjusted so that the number of points is even.</p>
+>>>>>>> 493df85254a7248c86c7623d51243e2cfeb3a122
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="waveguicsx.waveguide.Signal.plot">
 <span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'k'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">linewidth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">linestyle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'-'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/waveguide.html#Signal.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.waveguide.Signal.plot" title="Permalink to this definition"></a></dt>
 <dd><p>Plot time waveform (waveform vs. time)</p>
+<section id="id34">
+<h3>Parameters<a class="headerlink" href="#id34" title="Permalink to this heading"></a></h3>
+<dl class="simple">
+<dt>ax: matplotlib axis</dt><dd><p>the matplotlib axis on which to plot data (created if None)</p>
+</dd>
+</dl>
+<p>color: str, linewidth: int, linestyle: str, <a href="#id35"><span class="problematic" id="id36">**</span></a>kwargs are passed to ax.plot</p>
+</section>
+<section id="id37">
+<h3>Returns<a class="headerlink" href="#id37" title="Permalink to this heading"></a></h3>
+<p>ll: the matplotlib list of lines</p>
+</section>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="waveguicsx.waveguide.Signal.plot_spectrum">
+<span class="sig-name descname"><span class="pre">plot_spectrum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'k'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">linewidth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">linestyle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'-'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/waveguide.html#Signal.plot_spectrum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.waveguide.Signal.plot_spectrum" title="Permalink to this definition"></a></dt>
+<dd><p>Plot the spectrum (spectrum vs. frequency), in magnitude and phase</p>
 <section id="id38">
 <h3>Parameters<a class="headerlink" href="#id38" title="Permalink to this heading"></a></h3>
 <dl class="simple">
@@ -793,24 +831,6 @@ chirp_duration: time to sweep from f0 to f1).</p>
 </section>
 <section id="id41">
 <h3>Returns<a class="headerlink" href="#id41" title="Permalink to this heading"></a></h3>
-<p>ll: the matplotlib list of lines</p>
-</section>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="waveguicsx.waveguide.Signal.plot_spectrum">
-<span class="sig-name descname"><span class="pre">plot_spectrum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'k'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">linewidth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">linestyle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'-'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/waveguide.html#Signal.plot_spectrum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.waveguide.Signal.plot_spectrum" title="Permalink to this definition"></a></dt>
-<dd><p>Plot the spectrum (spectrum vs. frequency), in magnitude and phase</p>
-<section id="id42">
-<h3>Parameters<a class="headerlink" href="#id42" title="Permalink to this heading"></a></h3>
-<dl class="simple">
-<dt>ax: matplotlib axis</dt><dd><p>the matplotlib axis on which to plot data (created if None)</p>
-</dd>
-</dl>
-<p>color: str, linewidth: int, linestyle: str, <a href="#id43"><span class="problematic" id="id44">**</span></a>kwargs are passed to ax.plot</p>
-</section>
-<section id="id45">
-<h3>Returns<a class="headerlink" href="#id45" title="Permalink to this heading"></a></h3>
 <p>ll_abs: the matplotlib list of lines for magnitude plot
 ll_angle: same but for phase plot</p>
 </section>
@@ -827,7 +847,7 @@ ll_angle: same but for phase plot</p>
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">waveguicsx.scattering.</span></span><span class="sig-name descname"><span class="pre">Scattering</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">comm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_MPI.Comm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">M</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">C</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tbcs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/scattering.html#Scattering"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.scattering.Scattering" title="Permalink to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>A class for solving scattering problems by local inhomogeneities in complex waveguides based on PETSc.</p>
-<p>The full documentation is entirely defined in the <a href="#id46"><span class="problematic" id="id47">`</span></a>scattering.py’ module.</p>
+<p>The full documentation is entirely defined in the <a href="#id42"><span class="problematic" id="id43">`</span></a>scattering.py’ module.</p>
 <p>The following matrix problem is considered: (K-omega**2*M-1j*omega*C)*U=F.
 This kind of problem typically typically stems from a finite element (FE) model of a small portion of waveguide
 including a local inhomogeneity (e.g. defects). The cross-section extremities of the truncated FE model are then
@@ -845,27 +865,28 @@ freedom in the global vector U. This means that the local degree of freedom i of
 stored in a Waveguide object is located at the global degree of freedom dofs[i] of the FE model.</p>
 <p>The user must supply the following inputs:
 - K, M, C, the global FE matrices (stiffness, mass and viscous damping)
-- F and F_spectrum, the global FE vector of internal excitation  (i.e. sources inside the FE model), if any,</p>
-<blockquote>
-<div><p>and its spectrum</p>
-</div></blockquote>
-<ul class="simple">
-<li><p>tbcs, a list of pairs (name, dofs) which characterize the transparent BCs, where name is a string specifying the
+- F and F_spectrum, the global FE vector of internal excitation  (i.e. sources inside the FE model), if any,
+and its spectrum
+- tbcs, a list of pairs (name, dofs) which characterize the transparent BCs, where name is a string specifying the
 attribute name of a given transparent BC (this attribute will be a Waveguide object) and dofs is a numpy array
+<<<<<<< HEAD
 of the global degrees of freedom for this transparent BC.</p></li>
 <li><p>the ingoing mode coefficients, specified by the attribute coefficient in each transparent BC</p></li>
 </ul>
 <p>Important convention: if a transparent BC has its outward normal (i.e. outside the FE box) oriented in the positive
+=======
+of the global degrees of freedom for this transparent BC.
+- the ingoing mode coefficients, specified by the attribute coefficient in each transparent BC
+Important convention: if a transparent BC has its outward normal (i.e. outside the FE box) oriented in the positive
+>>>>>>> 493df85254a7248c86c7623d51243e2cfeb3a122
 direction of the waveguide axis, dofs are positive, but if oriented in the negative direction, a negative sign has
 to be assigned to dofs by the user.</p>
 <p>The solution to the scattering problem yields:
 - the displacement U of the FE model for each angular frequency omega
 - the outgoing modal coefficients of every transparent BC and for each omega
-- the energy balance post-processed for each angular frequency</p>
-<blockquote>
-<div><p>which enables to check the error due to the modal truncature introduced in the transparent BCs.</p>
-</div></blockquote>
-<p>See Attributes below for more details.</p>
+- the energy balance post-processed for each angular frequency
+which enables to check the error due to the modal truncature introduced in the transparent BCs.
+See Attributes below for more details.</p>
 <p>Example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># This simple example involves only one transparent boundary condition (e.g. waveguide scattering by a free edge)</span>
 <span class="c1"># The tbc (the &quot;inlet&quot;) is supposed to be at the left-hand side of the FE box so that its outward normal is negative</span>
@@ -899,9 +920,9 @@ to be assigned to dofs by the user.</p>
 <span class="n">ws</span><span class="o">.</span><span class="n">waveguide0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;complex_power&#39;</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">x</span><span class="p">))),</span> <span class="n">direction</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </div>
-<section id="id48">
-<h2>Attributes<a class="headerlink" href="#id48" title="Permalink to this heading"></a></h2>
-<dl>
+<section id="id44">
+<h2>Attributes<a class="headerlink" href="#id44" title="Permalink to this heading"></a></h2>
+<dl class="simple">
 <dt>comm<span class="classifier">mpi4py.MPI.Intracomm</span></dt><dd><p>MPI communicator (parallel processing)</p>
 </dd>
 <dt>M, K, C<span class="classifier">petsc4py.PETSc.Mat</span></dt><dd><p>FE matrices</p>
@@ -922,6 +943,7 @@ negative otherwise)</p>
 </dd>
 <dt>energy_balance<span class="classifier">list of 1d numpy array</span></dt><dd><p>for each angular frequency, energy_balance[i] gives the following three-component array,
 [Pin-i*omega/2*U^H*F, Ptot, -i*omega*U^H*D*U], where P=-i*omega/2*U^H*T:
+<<<<<<< HEAD
 - the term Pin-i*omega/2*U^H*F represents the input power, supplied by ingoing modes and internal</p>
 <blockquote>
 <div><p>forces (this term should have a negative real part)</p>
@@ -932,6 +954,14 @@ negative otherwise)</p>
 (the dissipated energy, defined as positive, is equal to the real part of this term divided by -2*omega).</p></li>
 <li><p>a perfect energy balance is achieved if Ptot = -i*omega*U^H*D*U</p></li>
 </ul>
+=======
+- the term Pin-i*omega/2*U^H*F represents the input power, supplied by ingoing modes and internal
+forces (this term should have a negative real part)
+- the term Ptot is the complex power flow of the sum of ingoing and ougoing modes
+- the term -i*omega*U^H*D*U is related to the kinetic, potential and dissipated energies in the volume
+(the dissipated energy, defined as positive, is equal to the real part of this term divided by -2*omega).
+- a perfect energy balance is achieved if Ptot = -i*omega*U^H*D*U</p>
+>>>>>>> 493df85254a7248c86c7623d51243e2cfeb3a122
 </dd>
 <dt>name.coefficient<span class="classifier">list of numpy.ndarray, where name is a Waveguide object associated with a given transparent BC</span></dt><dd><p>this transparent BC attribute stores modal coefficients at each frequency:
 - the coefficients of ingoing modes are considered as inputs, specified by the user (excitation in the scattering problem)
@@ -943,8 +973,8 @@ will be considered by default.</p>
 </dd>
 </dl>
 </section>
-<section id="id49">
-<h2>Methods<a class="headerlink" href="#id49" title="Permalink to this heading"></a></h2>
+<section id="id45">
+<h2>Methods<a class="headerlink" href="#id45" title="Permalink to this heading"></a></h2>
 <dl class="simple">
 <dt>__init__(comm:’_MPI.Comm’, M:PETSc.Mat, K:PETSc.Mat, C:PETSc.Mat, tbcs:list):</dt><dd><p>Constructor, initialization of scattering problem</p>
 </dd>
@@ -999,14 +1029,10 @@ The FE problem D*U=F is transformed into:
 Bout^T*(D*Bout-Tout)*Uout = Bout^T*(Tin-D*Bin)*Uin
 where:
 - D is the dynamic stiffness matrix (D=K-omega**2*M-1j*omega*C)
-- Bin and Bout (resp. Tin and Tout) are bases containing ingoing and outgoing modal</p>
-<blockquote>
-<div><p>displacements (resp. forces) so that: U=Bin*Uin+Bout*Uout, F=Tin*Uin+Tout*Uout</p>
-</div></blockquote>
-<ul class="simple">
-<li><p>Uin contains internal forces and known ingoing amplitudes (zero by default, if not specified)</p></li>
-<li><p>Uout is the solution containing outgoing modal amplitudes and internal dofs</p></li>
-</ul>
+- Bin and Bout (resp. Tin and Tout) are bases containing ingoing and outgoing modal
+displacements (resp. forces) so that: U=Bin*Uin+Bout*Uout, F=Tin*Uin+Tout*Uout
+- Uin contains internal forces and known ingoing amplitudes (zero by default, if not specified)
+- Uout is the solution containing outgoing modal amplitudes and internal dofs</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1016,16 +1042,16 @@ where:
 The energy balance is defined as the difference between tbc net flux and volume power,
 divided by the input power (values close to zero indicate that enough modes have
 been included in the transparent BCs).</p>
-<section id="id50">
-<h3>Parameters<a class="headerlink" href="#id50" title="Permalink to this heading"></a></h3>
+<section id="id46">
+<h3>Parameters<a class="headerlink" href="#id46" title="Permalink to this heading"></a></h3>
 <dl class="simple">
 <dt>ax: matplotlib axis</dt><dd><p>the matplotlib axis on which to plot data (created if None)</p>
 </dd>
 </dl>
-<p>color: str, linewidth: int, linestyle: str, <a href="#id51"><span class="problematic" id="id52">**</span></a>kwargs are passed to ax.plot</p>
+<p>color: str, linewidth: int, linestyle: str, <a href="#id47"><span class="problematic" id="id48">**</span></a>kwargs are passed to ax.plot</p>
 </section>
-<section id="id53">
-<h3>Returns<a class="headerlink" href="#id53" title="Permalink to this heading"></a></h3>
+<section id="id49">
+<h3>Returns<a class="headerlink" href="#id49" title="Permalink to this heading"></a></h3>
 <p>ll: the matplotlib list of lines</p>
 </section>
 </dd></dl>

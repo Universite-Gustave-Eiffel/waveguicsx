@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>waveguicsx.scattering &mdash; waveguicsx 2.2 documentation</title>
+  <title>waveguicsx.scattering &mdash; waveguicsx 2.3 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
   <!--[if lt IE 9]>
@@ -156,10 +156,10 @@
 <span class="sd">    The user must supply the following inputs:</span>
 <span class="sd">    - K, M, C, the global FE matrices (stiffness, mass and viscous damping)</span>
 <span class="sd">    - F and F_spectrum, the global FE vector of internal excitation  (i.e. sources inside the FE model), if any,</span>
-<span class="sd">      and its spectrum</span>
+<span class="sd">    and its spectrum</span>
 <span class="sd">    - tbcs, a list of pairs (name, dofs) which characterize the transparent BCs, where name is a string specifying the</span>
-<span class="sd">      attribute name of a given transparent BC (this attribute will be a Waveguide object) and dofs is a numpy array</span>
-<span class="sd">      of the global degrees of freedom for this transparent BC.</span>
+<span class="sd">    attribute name of a given transparent BC (this attribute will be a Waveguide object) and dofs is a numpy array</span>
+<span class="sd">    of the global degrees of freedom for this transparent BC.</span>
 <span class="sd">    - the ingoing mode coefficients, specified by the attribute coefficient in each transparent BC</span>
 <span class="sd">    Important convention: if a transparent BC has its outward normal (i.e. outside the FE box) oriented in the positive</span>
 <span class="sd">    direction of the waveguide axis, dofs are positive, but if oriented in the negative direction, a negative sign has</span>
@@ -169,7 +169,7 @@
 <span class="sd">    - the displacement U of the FE model for each angular frequency omega</span>
 <span class="sd">    - the outgoing modal coefficients of every transparent BC and for each omega</span>
 <span class="sd">    - the energy balance post-processed for each angular frequency</span>
-<span class="sd">      which enables to check the error due to the modal truncature introduced in the transparent BCs.</span>
+<span class="sd">    which enables to check the error due to the modal truncature introduced in the transparent BCs.</span>
 <span class="sd">    See Attributes below for more details.</span>
 <span class="sd">    </span>
 <span class="sd">    </span>
@@ -231,10 +231,14 @@
 <span class="sd">        for each angular frequency, energy_balance[i] gives the following three-component array,</span>
 <span class="sd">        [Pin-i*omega/2*U^H*F, Ptot, -i*omega*U^H*D*U], where P=-i*omega/2*U^H*T:</span>
 <span class="sd">        - the term Pin-i*omega/2*U^H*F represents the input power, supplied by ingoing modes and internal</span>
-<span class="sd">          forces (this term should have a negative real part)</span>
+<span class="sd">        forces (this term should have a negative real part)</span>
 <span class="sd">        - the term Ptot is the complex power flow of the sum of ingoing and ougoing modes</span>
 <span class="sd">        - the term -i*omega*U^H*D*U is related to the kinetic, potential and dissipated energies in the volume</span>
+<span class="sd">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span>
 <span class="sd">          (the dissipated energy, defined as positive, is equal to the real part of this term divided by -2*omega).</span>
+<span class="sd">=======</span>
+<span class="sd">        (the dissipated energy, defined as positive, is equal to the real part of this term divided by -2*omega).</span>
+<span class="sd">&gt;&gt;&gt;&gt;&gt;&gt;&gt; 493df85254a7248c86c7623d51243e2cfeb3a122</span>
 <span class="sd">        - a perfect energy balance is achieved if Ptot = -i*omega*U^H*D*U</span>
 <span class="sd">    name.coefficient : list of numpy.ndarray, where name is a Waveguide object associated with a given transparent BC</span>
 <span class="sd">        this transparent BC attribute stores modal coefficients at each frequency:</span>
@@ -371,7 +375,7 @@
 <span class="sd">        where:</span>
 <span class="sd">        - D is the dynamic stiffness matrix (D=K-omega**2*M-1j*omega*C)</span>
 <span class="sd">        - Bin and Bout (resp. Tin and Tout) are bases containing ingoing and outgoing modal</span>
-<span class="sd">          displacements (resp. forces) so that: U=Bin*Uin+Bout*Uout, F=Tin*Uin+Tout*Uout</span>
+<span class="sd">        displacements (resp. forces) so that: U=Bin*Uin+Bout*Uout, F=Tin*Uin+Tout*Uout</span>
 <span class="sd">        - Uin contains internal forces and known ingoing amplitudes (zero by default, if not specified)</span>
 <span class="sd">        - Uout is the solution containing outgoing modal amplitudes and internal dofs</span>
 <span class="sd">        &quot;&quot;&quot;</span>

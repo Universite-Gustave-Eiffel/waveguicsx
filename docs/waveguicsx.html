@@ -4,11 +4,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<<<<<<< HEAD
-  <title>waveguide.py &mdash; waveguicsx 2.2 documentation</title>
-=======
   <title>waveguide.py &mdash; waveguicsx 2.3 documentation</title>
->>>>>>> 493df85254a7248c86c7623d51243e2cfeb3a122
       <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
   <!--[if lt IE 9]>
@@ -349,19 +345,21 @@ the so-defined energy velocity is questionable.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="waveguicsx.waveguide.Waveguide.compute_opposite_going">
 <span class="sig-name descname"><span class="pre">compute_opposite_going</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/waveguide.html#Waveguide.compute_opposite_going"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.waveguide.Waveguide.compute_opposite_going" title="Permalink to this definition"></a></dt>
-<dd><p>Post-process the pairing of opposite-going modes, based on wavenumber and biorthogonality criteria,
+<dd><blockquote>
+<div><p>Post-process the pairing of opposite-going modes, based on wavenumber and biorthogonality criteria,
 and store them as a an attribute (name: opposite_going, -1 value for unpaired modes).
 Compute their biorthogonality normalization factors, Um^T*F-m - U-m^T*Fm, where m and -m denote opposite-going
 modes, for the whole parameter range and store them as an attribute (name: _biorthogonality_factor).
 If plot is set to True, the biorthogonality criterion found by the algorithm is plotted as a function
 of frequency index, allowing visual check that there is no values close to zero
-(a factor close to zero probably means a lack of biorthogonality).
-<<<<<<< HEAD
-The biorthogonality criterion is defined as <a href="#id62"><span class="problematic" id="id63">|biorthogonality_factor*omega/4|</span></a>.</p>
-=======
-The biorthogonality criterion is defined as |biorthogonality_factor*omega/4|.</p>
->>>>>>> 493df85254a7248c86c7623d51243e2cfeb3a122
-<p>Notes:</p>
+(a factor close to zero probably means a lack of biorthogonality).</p>
+</div></blockquote>
+<dl class="simple">
+<dt>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</dt><dd><p>The biorthogonality criterion is defined as <a href="#id48"><span class="problematic" id="id49">|biorthogonality_factor*omega/4|</span></a>.</p>
+</dd>
+</dl>
+<blockquote>
+<div><p>Notes:</p>
 <ul class="simple">
 <li><p>when an unpaired mode is found, the value -1 is stored in opposite_going
 (and NaN value in _biorthogonality_factor),
@@ -375,6 +373,7 @@ try to use an unstructured mesh instead</p></li>
 try another target (e.g. add a small imaginary part)</p></li>
 </ul>
 <p>(*) e.g. flexural modes in a cylinder with structured mesh</p>
+</div></blockquote>
 </dd></dl>
 
 <dl class="py method">
@@ -473,13 +472,8 @@ The pairing of opposite-going eigenvectors is required, unpaired modes are disca
 <p>Note: spectrum and wavenumber_function can be specified in compute_response_coefficient(…) instead
 of compute_response(…), but not in both functions in the same time
 (otherwise the excitation will be modulated twice).</p>
-<<<<<<< HEAD
-<section id="id23">
-<h3>Parameters<a class="headerlink" href="#id23" title="Permalink to this heading"></a></h3>
-=======
 <section id="id19">
 <h3>Parameters<a class="headerlink" href="#id19" title="Permalink to this heading"></a></h3>
->>>>>>> 493df85254a7248c86c7623d51243e2cfeb3a122
 <dl class="simple">
 <dt>dof<span class="classifier">numpy array of integer</span></dt><dd><p>dof where the response is computed</p>
 </dd>
@@ -783,20 +777,19 @@ For this kind of excitation, fmax can be considered as 2*fc roughly, hence one s
 <dl class="py method">
 <dt class="sig sig-object py" id="waveguicsx.waveguide.Signal.chirp">
 <span class="sig-name descname"><span class="pre">chirp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chirp_duration</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/waveguide.html#Signal.chirp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.waveguide.Signal.chirp" title="Permalink to this definition"></a></dt>
-<dd><p>Generate a chirp of unit amplitude
-<<<<<<< HEAD
+<dd><blockquote>
+<div><p>Generate a chirp of unit amplitude
 (fs: sampling frequency, T: time duration,</p>
-<blockquote>
-<div><p>f0: first frequency, f1: last frequency,
-chirp_duration: time to sweep from f0 to f1).</p>
 </div></blockquote>
-<p>Note that for better accuracy, T is adjusted so that the number of points is even.</p>
-=======
-(fs: sampling frequency, T: time duration,
-f0: first frequency, f1: last frequency,
-chirp_duration: time to sweep from f0 to f1).
-Note that for better accuracy, T is adjusted so that the number of points is even.</p>
->>>>>>> 493df85254a7248c86c7623d51243e2cfeb3a122
+<dl class="simple">
+<dt>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</dt><dd><p>f0: first frequency, f1: last frequency,
+chirp_duration: time to sweep from f0 to f1).</p>
+</dd>
+</dl>
+<dl class="simple">
+<dt>&gt;&gt;&gt;&gt;&gt;&gt;&gt; 493df85254a7248c86c7623d51243e2cfeb3a122</dt><dd><p>Note that for better accuracy, T is adjusted so that the number of points is even.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -846,7 +839,8 @@ ll_angle: same but for phase plot</p>
 <dt class="sig sig-object py" id="waveguicsx.scattering.Scattering">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">waveguicsx.scattering.</span></span><span class="sig-name descname"><span class="pre">Scattering</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">comm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_MPI.Comm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">M</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">C</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tbcs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/scattering.html#Scattering"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.scattering.Scattering" title="Permalink to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>A class for solving scattering problems by local inhomogeneities in complex waveguides based on PETSc.</p>
+<blockquote>
+<div><p>A class for solving scattering problems by local inhomogeneities in complex waveguides based on PETSc.</p>
 <p>The full documentation is entirely defined in the <a href="#id42"><span class="problematic" id="id43">`</span></a>scattering.py’ module.</p>
 <p>The following matrix problem is considered: (K-omega**2*M-1j*omega*C)*U=F.
 This kind of problem typically typically stems from a finite element (FE) model of a small portion of waveguide
@@ -869,16 +863,9 @@ stored in a Waveguide object is located at the global degree of freedom dofs[i] 
 and its spectrum
 - tbcs, a list of pairs (name, dofs) which characterize the transparent BCs, where name is a string specifying the
 attribute name of a given transparent BC (this attribute will be a Waveguide object) and dofs is a numpy array
-<<<<<<< HEAD
-of the global degrees of freedom for this transparent BC.</p></li>
-<li><p>the ingoing mode coefficients, specified by the attribute coefficient in each transparent BC</p></li>
-</ul>
-<p>Important convention: if a transparent BC has its outward normal (i.e. outside the FE box) oriented in the positive
-=======
 of the global degrees of freedom for this transparent BC.
 - the ingoing mode coefficients, specified by the attribute coefficient in each transparent BC
 Important convention: if a transparent BC has its outward normal (i.e. outside the FE box) oriented in the positive
->>>>>>> 493df85254a7248c86c7623d51243e2cfeb3a122
 direction of the waveguide axis, dofs are positive, but if oriented in the negative direction, a negative sign has
 to be assigned to dofs by the user.</p>
 <p>The solution to the scattering problem yields:
@@ -920,8 +907,6 @@ See Attributes below for more details.</p>
 <span class="n">ws</span><span class="o">.</span><span class="n">waveguide0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;complex_power&#39;</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">x</span><span class="p">))),</span> <span class="n">direction</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </div>
-<section id="id44">
-<h2>Attributes<a class="headerlink" href="#id44" title="Permalink to this heading"></a></h2>
 <dl class="simple">
 <dt>comm<span class="classifier">mpi4py.MPI.Intracomm</span></dt><dd><p>MPI communicator (parallel processing)</p>
 </dd>
@@ -943,26 +928,24 @@ negative otherwise)</p>
 </dd>
 <dt>energy_balance<span class="classifier">list of 1d numpy array</span></dt><dd><p>for each angular frequency, energy_balance[i] gives the following three-component array,
 [Pin-i*omega/2*U^H*F, Ptot, -i*omega*U^H*D*U], where P=-i*omega/2*U^H*T:
-<<<<<<< HEAD
-- the term Pin-i*omega/2*U^H*F represents the input power, supplied by ingoing modes and internal</p>
-<blockquote>
-<div><p>forces (this term should have a negative real part)</p>
-</div></blockquote>
-<ul class="simple">
-<li><p>the term Ptot is the complex power flow of the sum of ingoing and ougoing modes</p></li>
-<li><p>the term -i*omega*U^H*D*U is related to the kinetic, potential and dissipated energies in the volume
-(the dissipated energy, defined as positive, is equal to the real part of this term divided by -2*omega).</p></li>
-<li><p>a perfect energy balance is achieved if Ptot = -i*omega*U^H*D*U</p></li>
-</ul>
-=======
 - the term Pin-i*omega/2*U^H*F represents the input power, supplied by ingoing modes and internal
 forces (this term should have a negative real part)
 - the term Ptot is the complex power flow of the sum of ingoing and ougoing modes
-- the term -i*omega*U^H*D*U is related to the kinetic, potential and dissipated energies in the volume
-(the dissipated energy, defined as positive, is equal to the real part of this term divided by -2*omega).
-- a perfect energy balance is achieved if Ptot = -i*omega*U^H*D*U</p>
->>>>>>> 493df85254a7248c86c7623d51243e2cfeb3a122
+- the term -i*omega*U^H*D*U is related to the kinetic, potential and dissipated energies in the volume</p>
 </dd>
+</dl>
+</div></blockquote>
+<dl class="simple">
+<dt>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</dt><dd><p>(the dissipated energy, defined as positive, is equal to the real part of this term divided by -2*omega).</p>
+</dd>
+</dl>
+<blockquote>
+<div><blockquote>
+<div><ul class="simple">
+<li><p>a perfect energy balance is achieved if Ptot = -i*omega*U^H*D*U</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
 <dt>name.coefficient<span class="classifier">list of numpy.ndarray, where name is a Waveguide object associated with a given transparent BC</span></dt><dd><p>this transparent BC attribute stores modal coefficients at each frequency:
 - the coefficients of ingoing modes are considered as inputs, specified by the user (excitation in the scattering problem)
 - the coefficients of outgoing modes are considered as initially unknown, solution of the scattering problem
@@ -972,9 +955,6 @@ If the attribute coefficient is empty prior to scattering (no specified ingoing 
 will be considered by default.</p>
 </dd>
 </dl>
-</section>
-<section id="id45">
-<h2>Methods<a class="headerlink" href="#id45" title="Permalink to this heading"></a></h2>
 <dl class="simple">
 <dt>__init__(comm:’_MPI.Comm’, M:PETSc.Mat, K:PETSc.Mat, C:PETSc.Mat, tbcs:list):</dt><dd><p>Constructor, initialization of scattering problem</p>
 </dd>
@@ -991,6 +971,7 @@ mode is a list of indices identifying the mode position at each frequency.</p>
 <dt>plot_energy_balance():</dt><dd><p>Plot the three terms of energy_balance (complex modulus) at each frequency index for checking modal tbc truncature</p>
 </dd>
 </dl>
+</div></blockquote>
 <dl class="py method">
 <dt class="sig sig-object py" id="waveguicsx.scattering.Scattering.set_ingoing_mode">
 <span class="sig-name descname"><span class="pre">set_ingoing_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tbc_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spectrum</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/scattering.html#Scattering.set_ingoing_mode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.scattering.Scattering.set_ingoing_mode" title="Permalink to this definition"></a></dt>
@@ -1042,21 +1023,20 @@ displacements (resp. forces) so that: U=Bin*Uin+Bout*Uout, F=Tin*Uin+Tout*Uout
 The energy balance is defined as the difference between tbc net flux and volume power,
 divided by the input power (values close to zero indicate that enough modes have
 been included in the transparent BCs).</p>
-<section id="id46">
-<h3>Parameters<a class="headerlink" href="#id46" title="Permalink to this heading"></a></h3>
+<section id="id44">
+<h2>Parameters<a class="headerlink" href="#id44" title="Permalink to this heading"></a></h2>
 <dl class="simple">
 <dt>ax: matplotlib axis</dt><dd><p>the matplotlib axis on which to plot data (created if None)</p>
 </dd>
 </dl>
-<p>color: str, linewidth: int, linestyle: str, <a href="#id47"><span class="problematic" id="id48">**</span></a>kwargs are passed to ax.plot</p>
+<p>color: str, linewidth: int, linestyle: str, <a href="#id45"><span class="problematic" id="id46">**</span></a>kwargs are passed to ax.plot</p>
 </section>
-<section id="id49">
-<h3>Returns<a class="headerlink" href="#id49" title="Permalink to this heading"></a></h3>
+<section id="id47">
+<h2>Returns<a class="headerlink" href="#id47" title="Permalink to this heading"></a></h2>
 <p>ll: the matplotlib list of lines</p>
 </section>
 </dd></dl>
 
-</section>
 </dd></dl>
 
 </section>

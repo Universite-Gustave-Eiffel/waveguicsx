@@ -345,21 +345,15 @@ the so-defined energy velocity is questionable.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="waveguicsx.waveguide.Waveguide.compute_opposite_going">
 <span class="sig-name descname"><span class="pre">compute_opposite_going</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/waveguicsx/waveguide.html#Waveguide.compute_opposite_going"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#waveguicsx.waveguide.Waveguide.compute_opposite_going" title="Permalink to this definition"></a></dt>
-<dd><blockquote>
-<div><p>Post-process the pairing of opposite-going modes, based on wavenumber and biorthogonality criteria,
+<dd><p>Post-process the pairing of opposite-going modes, based on wavenumber and biorthogonality criteria,
 and store them as a an attribute (name: opposite_going, -1 value for unpaired modes).
 Compute their biorthogonality normalization factors, Um^T*F-m - U-m^T*Fm, where m and -m denote opposite-going
 modes, for the whole parameter range and store them as an attribute (name: _biorthogonality_factor).
 If plot is set to True, the biorthogonality criterion found by the algorithm is plotted as a function
 of frequency index, allowing visual check that there is no values close to zero
 (a factor close to zero probably means a lack of biorthogonality).</p>
-</div></blockquote>
-<dl class="simple">
-<dt>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</dt><dd><p>The biorthogonality criterion is defined as <a href="#id48"><span class="problematic" id="id49">|biorthogonality_factor*omega/4|</span></a>.</p>
-</dd>
-</dl>
-<blockquote>
-<div><p>Notes:</p>
+<p>The biorthogonality criterion is defined as |biorthogonality_factor*omega/4|.</p>
+<p>Notes:</p>
 <ul class="simple">
 <li><p>when an unpaired mode is found, the value -1 is stored in opposite_going
 (and NaN value in _biorthogonality_factor),
@@ -373,7 +367,6 @@ try to use an unstructured mesh instead</p></li>
 try another target (e.g. add a small imaginary part)</p></li>
 </ul>
 <p>(*) e.g. flexural modes in a cylinder with structured mesh</p>
-</div></blockquote>
 </dd></dl>
 
 <dl class="py method">

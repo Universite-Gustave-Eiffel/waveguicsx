@@ -572,11 +572,8 @@ class Waveguide:
         If plot is set to True, the biorthogonality criterion found by the algorithm is plotted as a function
         of frequency index, allowing visual check that there is no values close to zero
         (a factor close to zero probably means a lack of biorthogonality).
-<<<<<<< HEAD
-        The biorthogonality criterion is defined as |biorthogonality_factor*omega/4|.
-=======
+        
         The biorthogonality criterion is defined as \|biorthogonality_factor*omega/4|.
->>>>>>> 493df85254a7248c86c7623d51243e2cfeb3a122
         
         Notes:
         

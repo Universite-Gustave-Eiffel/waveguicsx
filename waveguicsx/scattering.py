@@ -133,11 +133,7 @@ class Scattering:
         forces (this term should have a negative real part)
         - the term Ptot is the complex power flow of the sum of ingoing and ougoing modes
         - the term -i*omega*U^H*D*U is related to the kinetic, potential and dissipated energies in the volume
-<<<<<<< HEAD
-          (the dissipated energy, defined as positive, is equal to the real part of this term divided by -2*omega).
-=======
-        (the dissipated energy, defined as positive, is equal to the real part of this term divided by -2*omega).
->>>>>>> 493df85254a7248c86c7623d51243e2cfeb3a122
+        (the dissipated energy, defined as positive, is equal to the real part of this term divided by -2*omega)
         - a perfect energy balance is achieved if Ptot = -i*omega*U^H*D*U
     name.coefficient : list of numpy.ndarray, where name is a Waveguide object associated with a given transparent BC
         this transparent BC attribute stores modal coefficients at each frequency:

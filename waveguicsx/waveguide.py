@@ -636,7 +636,7 @@ class Waveguide:
                     # candidates found
 
                     # If only one candidate found: add a second candidate to allow the test of second criterion
-                    if len(candidates) == 1:
+                    if len(candidates) == 1 and len(lower_half) > 1:
                         temp = eigenvalues[candidates]  # store initial value
                         eigenvalues[candidates] = np.inf  # trick to discard the first candidate
 
@@ -662,7 +662,7 @@ class Waveguide:
                     criterion2 = np.abs(biorthogonality_test * self.omega[i] / 4)
                     order = np.argsort(criterion2)  # sort by ascending order
 
-                    if criterion2[order[-1]] < tol2_rel * criterion2[order[-2]]:
+                    if  len(order) > 1 and criterion2[order[-1]] < tol2_rel * criterion2[order[-2]]:
                         # relative criterion
                         raise ValueError(
                             f'Iteration {i}: Lack of biorthogonality between mode {mode} and modes'
@@ -2046,37 +2046,6 @@ class Signal:
         t0 = 1 / fc
         self.waveform = (1 - 2 * (self.time - t0) ** 2 * np.pi ** 2 * fc ** 2) * np.exp(
             -(self.time - t0) ** 2 * np.pi ** 2 * fc ** 2)
-        self.fft()
-
-    def ricker1(self, fs: float, T: float, fc: float, t0: float) -> None:
-        """
-        Generate a Ricker wavelet signal of unit amplitude
-        (fs: sampling frequency, T: time duration, fc: Ricker central frequency, t0: pre trigger time)
-        
-        Note that for better accuracy:
-        
-        - fs is rounded so that fs/fc is an integer
-        - T is adjusted so that the number of points is even
-        """
-        # Time
-
-        # redefine fs so that fs/fc is an integer
-        fs = np.ceil(fs / fc) * fc
-
-        # time step
-        dt = 1 / fs
-
-        # redefine T so that the number of points is equal to an even integer
-        T = np.round(T / 2 / dt) * 2 * dt + dt
-
-        # time vector
-        self.time = t0 + np.arange(0, T + 1e-6 * dt, dt)
-
-        # N = len(self.time)  # number of points (N=T/dt+1, even)
-
-        # Ricker waveform
-        self.waveform = (1 - 2 * (self.time) ** 2 * np.pi ** 2 * fc ** 2) * np.exp(
-            -(self.time) ** 2 * np.pi ** 2 * fc ** 2)
         self.fft()
 
     def toneburst(self, fs, T, fc, n):

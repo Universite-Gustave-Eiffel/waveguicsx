@@ -196,7 +196,7 @@ class Scattering:
         
         # Print the number of degrees of freedom
         print(f'Total number of degrees of freedom: {self.M.size[0]}')
-    
+        
     def set_ingoing_mode(self, tbc_name, mode, spectrum=None):
         """
         For a given tbc, specified by the string tbc_name, set the coefficient of a single mode to 1. The coefficients of
@@ -319,6 +319,10 @@ class Scattering:
         
         print(f'Scattering problem ({len(self.omega)} iterations)')
         print(f'Number of degrees of freedom: {self.M.size[0]}')
+
+        # Re-initilization of previous computation if any
+        self.displacement = []
+        self.energy_balance = []
         
         # Loop on frequency
         for i, omega in enumerate(self.omega):
@@ -358,12 +362,13 @@ class Scattering:
                 tbc_coeff = getattr(self, tbc[0]).coefficient[i][imodes]
                 U_in.setValues(range(ingoing_col_pointer[j], ingoing_col_pointer[j+1]), tbc_coeff)
             
-            # Fill results with zeroes and skip the current iteration if there is no excitation
+            # Fill results with 'nothing' and skip the current iteration if there is no excitation
             if U_in.norm()==0: #no excitation
-                self.displacement.append(PETSc.Vec().createSeq(self.M.getSize()[0], comm=self.comm))
-                self.energy_balance.append(np.array([0, 0, 0]))
+                self.displacement.append(None)  #old: self.displacement.append(PETSc.Vec().createSeq(self.M.getSize()[0], comm=self.comm))
+                # Fill with NaN (instead of 0): skipped iterations will be left out of the plots
+                self.energy_balance.append(np.array([np.nan, np.nan, np.nan]))  #old: [0, 0, 0]
                 for tbc in self.tbcs:
-                    getattr(self, tbc[0]).coefficient[i].fill(0)
+                    getattr(self, tbc[0]).coefficient[i].fill(np.nan)  #old: 0
                 print(f'Iteration {i} : skipped (no excitation)')
                 continue #skip the current iteration
             

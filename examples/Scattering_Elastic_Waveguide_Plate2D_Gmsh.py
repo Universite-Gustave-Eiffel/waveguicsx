@@ -261,3 +261,6 @@ dofs = PETSc.Vec().createSeq(tbc_dofs[0].size)
 dofs.setValues(range(tbc_dofs[0].size), tbc_dofs[0])
 for obj in [M, K, Ms[0], K0[0], K1[0], K2[0], dofs]:
     obj.view(viewer=viewer)
+
+""
+
